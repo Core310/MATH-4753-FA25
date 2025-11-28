@@ -1,0 +1,67 @@
+---
+title: "birthdayProblem"
+
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{birthdayProblem}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+#library(mkdir)
+#bday_all_different(20,365)
+```
+
+
+Esentially we can boil the birthday problem down to the following:
+$$
+\begin{gather}
+1-\frac{d!}{d^n(d-n)!}
+\\
+\text{where d=day, n= people}
+\end{gather}
+$$
+We can start with a simple example first, where w have a set of 3 coloured balls RGB, or our total possible states are $3^2$ possibilities, however not all have the same cover (denoted by 3 x 2), hecne the correct way of finding two balls with the same colour can be denoted by the following:
+$$
+\frac{3^2-4 \times 3}{3^2}=\frac{1}{3}
+$$
+We can do the same with a total of 4 balls, and can keep extending this towards 365. However, given we're working with a set complement, (finding a subset of our total set), we can simply take 1-result which gets us to our eventual formula that we saw above, with the days in this case being 365 and number of people as n=2. (Note that we did not need to prove how it works for the birthday's shared being $\geq$ 3 though more info about it can be found [here](https://math.stackexchange.com/a/485504/922005))
+
+In this case of using our code, we can use lfactorial and lchoose (as this is a type of counting problem) to have the following
+```r
+#' @param n num people
+#' @return birthday problem!
+#' @param d days
+bday_all_different <- function(n, d = 365) {
+  1 - exp(lchoose(d,n) + lfactorial(n) - n*log(d))
+}
+```
+Which can be proved by below:
+
+$$
+\begin{gather}
+\sum_{n=0}^{360} 365-n+1
+\\
+\text{We can simplify the problem to: } 365 P_n
+\end{gather}
+$$
+$$
+\begin{gather}
+{}^{365}P_n = n! \binom{365}{n} \\[1em]
+P(\overline{A}) = \frac{{}^{365}P_n}{365^n} \\[1em]
+\log P(\overline{A}) 
+= \log \, {}^{365}P_n - n \log 365 \\[0.5em]
+= \log(n!) + \log \binom{365}{n} - n \log 365 \\[1em]
+P(A) = 1 - P(\overline{A})
+= 1 - \exp\!\big( \log P(\overline{A}) \big) \\[0.5em]
+= 1 - \exp\!\Big( \log(n!) + \log \binom{365}{n} - n \log 365 \Big)
+\end{gather}
+$$

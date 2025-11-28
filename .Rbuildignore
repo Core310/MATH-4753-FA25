@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^desktop\.ini$
+^data-raw$
+^LICENSE\.md$
+
+^AIROU-slides$
+^Rplots\.pdf$
+^SHINY$
+^prepareRDA_data\.R$
