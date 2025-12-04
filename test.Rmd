@@ -1,0 +1,27 @@
+---
+title: "R package"
+author: "Arika Khor"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: yes
+    toc_float: yes
+#runtime: shiny
+self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+#ddt$RIVER
+a = mkdir::empirical_range(12,3)
+b = mkdir::z_score(a)
+c = mkdir:::RSS(a,b)
+d = mkdir::b_day_problem(round(c,4))
+a
+b
+c
+d
+```

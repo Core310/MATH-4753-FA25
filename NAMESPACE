@@ -1,0 +1,23 @@
+exportPattern("^[[:alpha:]]+")
+
+import(lattice)
+import(ggplot2)
+import(s20x)
+import(shiny)
+import(usethis)
+
+# Required for visualization functions
+importFrom(grDevices, rainbow)
+
+# Required for plotting and annotation functions
+importFrom(graphics, abline, barplot, curve, lines, points, polygon)
+
+# Required for statistical and numerical operations
+importFrom(stats, dnorm, median, pbinom, pnorm, sd)
+
+# For pipe operator and tidy summarization
+importFrom(magrittr, "%>%")
+importFrom(dplyr, summarize)
+
+importFrom(graphics, hist, layout)
+importFrom(stats, density, dpois, dunif, rbinom, rpois, runif)

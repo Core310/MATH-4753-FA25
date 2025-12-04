@@ -1,0 +1,26 @@
+Package: mkdir
+Type: Package
+Title: Arika's toolbox
+Version: 0.0.2
+Authors@R: 
+    person(
+      given = "Arika",
+      family = "Khor",
+      email = "arika@ou.edu",
+      role = c("aut", "cre")
+    )
+Description: Haaaaaaaaaaaaaaaaaaaaaaaaaaaaa I'm dum pls give good grade.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.3
+Depends: R (>= 3.5)
+Imports: ggplot2, lattice, s20x, shiny, usethis, grDevices, graphics,
+        stats, magrittr, dplyr, rjags, coda, ggplot2, knitr, kableExtra
+Suggests: rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+NeedsCompilation: no
+Packaged: 2025-12-03 23:55:06 UTC; arika
+Author: Arika Khor [aut, cre]
+Maintainer: Arika Khor <arika@ou.edu>
